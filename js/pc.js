@@ -155,7 +155,7 @@ function parsePCData(data) {
 function fetchPCData() {
     if (document.hidden) return Promise.resolve();
     return fetch(pcEndpoint, {cache:'no-store'})
-    .then(function(r) { return r.json(); })
+    .then(function(r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
     .then(function(d) { parsePCData(d); })
     .catch(function() {
         pcStatus.textContent = 'PC OFFLINE';
