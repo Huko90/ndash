@@ -1,4 +1,4 @@
-var CACHE_VERSION = 'ndash-v1.0.35';
+var CACHE_VERSION = 'ndash-v1.0.36';
 var SHELL_FILES = [
     '/',
     '/index.html',
