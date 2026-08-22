@@ -15,6 +15,7 @@ var lastSensorWarnAt = 0;
 var pcCpuTemp = $('pcCpuTemp'), pcGpuTemp = $('pcGpuTemp'), pcGpuHotspot = $('pcGpuHotspot');
 var pcLoads = $('pcLoads'), pcMode = $('pcMode'), pcStatus = $('pcStatus');
 var pcCpuMarker = $('pcCpuMarker'), pcGpuMarker = $('pcGpuMarker');
+var pcDash = $('pcDash');
 
 // === HELPERS ===
 function syncPcConfig() {
@@ -142,6 +143,7 @@ function parsePCData(data) {
     }
     updateTempScale(pcCpuMarker, cpuT);
     updateTempScale(pcGpuMarker, gpuT);
+    if (pcDash) pcDash.classList.remove('pc-offline');
     App.setSourceStatus('pc', true);
     App.touchSection('pc');
     if (active) App.setTitle('\ud83d\udda5 CPU ' + cpuT + '\u00b0 GPU ' + gpuT + '\u00b0');
@@ -160,6 +162,7 @@ function fetchPCData() {
         pcStatus.className = 'pc-status offline';
         updateTempScale(pcCpuMarker, null);
         updateTempScale(pcGpuMarker, null);
+        if (pcDash) pcDash.classList.add('pc-offline');
         App.setSourceStatus('pc', false);
     });
 }
