@@ -9,6 +9,11 @@ fontLinks.forEach(function(link) { link.rel = 'stylesheet'; });
     .then(function(){ App.start('btc'); });
 
 // Service Worker registration (skip in Electron)
+// Auto-reload once a new SW takes control, so kiosk displays that never
+// manually reload still pick up updates instead of running stale code forever.
 if ('serviceWorker' in navigator && !window.DesktopApi) {
     navigator.serviceWorker.register('/sw.js').catch(function() {});
+    navigator.serviceWorker.addEventListener('controllerchange', function() {
+        location.reload();
+    });
 }
